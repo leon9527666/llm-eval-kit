@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="CLI eval demo" type="PythonConfigurationType" factoryName="Python">
+    <module name="llm-eval-kit" />
+    <option name="INTERPRETER_OPTIONS" value="" />
+    <option name="PARENT_ENVIRONMENT" value="" />
+    <option name="SDK_HOME" value="" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="IS_MODULE_SDK" value="true" />
+    <option name="ADD_CONTENT_ROOTS" value="true" />
+    <option name="ADD_SOURCE_ROOTS" value="true" />
+    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/llm_eval/cli.py" />
+    <option name="PARAMETERS" value="run --dataset examples/cases.jsonl --predictions examples/predictions.jsonl --out-dir reports" />
+    <method v="2" />
+  </configuration>
+</component>

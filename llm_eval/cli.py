@@ -6,11 +6,21 @@ import argparse
 import sys
 from pathlib import Path
 
-from .dataset import load_dataset, load_predictions
-from .metrics import REGISTRY
-from .providers import EchoProvider, HttpProvider
-from .report import print_summary, write_html, write_json
-from .runner import EvalRunner
+# Support both `python -m llm_eval.cli` and direct execution `python llm_eval/cli.py`
+# (the latter is how IDEs such as PyCharm run a script file).
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from llm_eval.dataset import load_dataset, load_predictions
+    from llm_eval.metrics import REGISTRY
+    from llm_eval.providers import EchoProvider, HttpProvider
+    from llm_eval.report import print_summary, write_html, write_json
+    from llm_eval.runner import EvalRunner
+else:
+    from .dataset import load_dataset, load_predictions
+    from .metrics import REGISTRY
+    from .providers import EchoProvider, HttpProvider
+    from .report import print_summary, write_html, write_json
+    from .runner import EvalRunner
 
 
 def build_parser() -> argparse.ArgumentParser:
